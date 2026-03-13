@@ -14,7 +14,7 @@
 
   body {
     font-family: 'Inter', sans-serif;
-    background: linear-gradient(135deg, #5170ff, #ff66c4);
+    background: linear-gradient(135deg, #d4f73b, #00ffcc);
     min-height: 100vh;
     display: flex;
     align-items: center;
@@ -273,7 +273,7 @@
     font-family: 'Lora', serif;
     font-size: 28px;
     font-weight: 600;
-    color: #fff;
+    color: #3333ff;
     margin-bottom: 6px;
     text-align: center;
   }
@@ -368,7 +368,7 @@
   color: white;
   text-decoration: none;
 
-  background: linear-gradient(135deg, #5170ff, #ff66c4);
+  background: linear-gradient(135deg, #d4f73b, #3333ff);
   transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
@@ -624,8 +624,8 @@
   <div id="title-screen">
     <h1 class="title-screen-h1">The COYOTE Spring Sports Quiz</h1>
     <div class="team-logo-grid" id="title-logo-grid"></div>
-    <button class="btn-take-quiz" onclick="enterQuiz()">take the quiz! 🔮</button>
-    <a href="http://coyotemedia.org" target="_blank" rel="noopener" title="🎉"><img src="https://reo-eveleth.github.io/coyote-spring-sports-quiz/coyote-logo.png" alt="coyote logo" class="title-logo-img" /></a>
+    <button class="btn-take-quiz" onclick="enterQuiz()">find your spring sport obsession! </button>
+    <a href="http://coyotemedia.org" target="_blank" rel="noopener" title="🎉"><img src="https://reo-eveleth.github.io/coyote-spring-sports-quiz/coyote-logo-grey.png" alt="coyote logo" class="title-logo-img" /></a>
   </div>
 
   <!-- QUIZ -->
@@ -650,54 +650,7 @@
     <h2 id="r-team"></h2>
     <p id="r-desc"></p>
 
-  <a href="https://www.youtube.com/shorts/92FS6VKtzFI" target="_blank" rel="noopener" title="🎉"><img src="https://365hockeygirl.github.io/pwhl-quiz/365HGWhite.png" alt="365 Hockey Girl" style="display:block; margin: 0 auto 16px; height: 60px; width: auto; filter: drop-shadow(0 0 10px rgba(255,102,196,0.7)) drop-shadow(0 0 20px rgba(81,112,255,0.5));" /></a>
-        <!-- SHARE BUTTONS -->
-<div class="share-buttons">
-  <p style="color:#fff; margin-bottom:10px;">Share your result ✨</p>
 
-  <button class="share-btn" onclick="shareBluesky()">🦋 Bluesky</button>
-  <button class="share-btn" onclick="shareTwitter()">🐦 Twitter</button>
-  <button class="share-btn" onclick="shareSMS()">📱 Text</button>
-  <button class="share-btn" onclick="copyLink()">🔗 Copy link</button>
-</div>
-    <a class="btn-subscribe" href="https://365hockeygirl.beehiiv.com/subscribe?utm_source=pwhl-quiz&utm_medium=quiz&utm_campaign=team-picker" target="_blank" rel="noopener">subscribe to my newsletter 💌</a>
-    <br><br>
-    <a class="btn-subscribe" href="https://discord.gg/HSZEx8MBnh" target="_blank" rel="noopener">live game chat on discord 👾</a>
-    <br><br>
-    
-    <div id="ig-embed-wrapper"></div>
-
-    <div style="background:rgba(255,255,255,0.08);border-radius:12px;padding:16px;margin-bottom:24px;max-width:380px;margin-left:auto;margin-right:auto;position:relative;">
-      <div style="position:absolute;inset:0;border-radius:12px;padding:1px;background:linear-gradient(135deg,#5170ff,#ff66c4);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;"></div>
-      <div class="answers-title" style="color:#fff !important;">Your answers:</div>
-      <div id="r-answers"></div>
-    </div>
-
-    <button class="btn-restart" onclick="restart()">Start over</button>
-    
-    <!-- SOCIAL ICONS -->
-<p style="text-align:center; color:rgba(255,255,255,0.7); font-size:13px; margin-top:32px; margin-bottom:12px; letter-spacing:0.5px;">find me on social media!</p>
-<div class="social-footer">
-  <a href="https://www.instagram.com/365_hockeygirl/" target="_blank" aria-label="Instagram">
-    <!-- Instagram SVG -->
-    <svg viewBox="0 0 24 24" fill="currentColor">
-      <path d="M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V7c0-2.8-2.2-5-5-5H7zm5 5a5 5 0 110 10 5 5 0 010-10zm6.5-.8a1.3 1.3 0 11-2.6 0 1.3 1.3 0 012.6 0zM12 9a3 3 0 100 6 3 3 0 000-6z"/>
-    </svg>
-  </a>
-
-  <a href="https://www.tiktok.com/@365_hockeygirl" target="_blank" aria-label="TikTok">
-    <!-- TikTok SVG -->
-    <svg viewBox="0 0 24 24" fill="currentColor">
-      <path d="M16 3c.3 1.7 1.7 3 3.5 3.2v2.3c-1.4-.1-2.7-.6-3.5-1.3v7.6a5.5 5.5 0 11-5.5-5.5c.3 0 .6 0 .9.1v2.3a3.2 3.2 0 102.3 3.1V3h2.3z"/>
-    </svg>
-  </a>
-
-  <a href="https://www.youtube.com/@365HockeyGirl" target="_blank" aria-label="YouTube">
-    <!-- YouTube SVG -->
-    <svg viewBox="0 0 24 24" fill="currentColor">
-      <path d="M23 7s-.2-1.6-.8-2.3c-.7-.9-1.5-.9-1.9-1C17.7 3.5 12 3.5 12 3.5h0s-5.7 0-8.3.2c-.4 0-1.2.1-1.9 1C1.2 5.4 1 7 1 7S.8 8.9.8 10.7v1.6C.8 14 .9 15.9.9 15.9s.2 1.6.8 2.3c.7.9 1.6.9 2 .9 1.5.1 6.3.2 8.3.2s6.8 0 8.3-.2c.4 0 1.2-.1 1.9-1 .6-.7.8-2.3.8-2.3s.1-1.9.1-3.7v-1.6C23.2 8.9 23 7 23 7zM9.8 14.8V8.8l5.5 3-5.5 3z"/>
-    </svg>
-  </a>
 </div><!-- end social footer -->
   </div><!-- end quiz-wrapper -->
 </div><!-- end quiz -->
@@ -709,29 +662,31 @@ const TEAMS = [
 ];
 
 const LOGOS = {
-  "Seattle Torrent":      "https://res.cloudinary.com/pwhl-low/image/upload/c_fill,w_624/q_auto/f_auto/SEA-t-11.4.25-logo-RGB-Lock-up-Primary_qhe8r8",
-  "Vancouver Goldeneyes": "https://res.cloudinary.com/pwhl-low/image/upload/c_fill,w_624/q_auto/f_auto/VAN-GE-11.4.25-LockupDark",
-  "Boston Fleet":         "https://res.cloudinary.com/pwhl-low/image/upload/c_auto,h_96/q_auto/f_auto/PWHL-Boston-Fleet-Emblem_Primary_qv37gu",
-  "New York Sirens":      "https://res.cloudinary.com/pwhl-low/image/upload/c_auto,h_144/q_auto/f_auto/PWHLNewYorkSirens-Logo-Primary_blqcfe",
-  "Minnesota Frost":      "https://res.cloudinary.com/pwhl-low/image/upload/c_auto,h_96/q_auto/f_auto/PWHLMinnesotaFrost-Logo-Primary_qgglsu",
-  "Montreal Victoire":    "https://res.cloudinary.com/pwhl-low/image/upload/PWHL_Montreal_Victoire_Emblem_Primary-cropped_ptiglw",
-  "Ottawa Charge":        "https://res.cloudinary.com/pwhl-low/image/upload/c_auto,h_144/q_auto/f_auto/OttawaChargeLogo_umto9w",
-  "Toronto Sceptres":     "https://res.cloudinary.com/pwhl-low/image/upload/PWHL_Toronto_Sceptres_Emblem_Primary_qohlxz"
+  "Oakland Roots":      "https://github.com/reo-eveleth/coyote-spring-sports-quiz/blob/main/img/logos/roots.png",
+  "BayFC": "https://github.com/reo-eveleth/coyote-spring-sports-quiz/blob/main/img/logos/bayfc.png",
+  "Bay Area Falcons":         "https://github.com/reo-eveleth/coyote-spring-sports-quiz/blob/main/img/logos/falcons.png",
+  "Golden State Storm":      "https://github.com/reo-eveleth/coyote-spring-sports-quiz/blob/main/img/logos/storm.png",
+  "Bay Area Blasters":      "https://github.com/reo-eveleth/coyote-spring-sports-quiz/blob/main/img/logos/blasters.png",
+  "Oakland Spiders":    "https://github.com/reo-eveleth/coyote-spring-sports-quiz/blob/main/img/logos/spiders.png",
+  "Bay Breakers":        "https://github.com/reo-eveleth/coyote-spring-sports-quiz/blob/main/img/logos/breakers.png",
+  "USLW Northern California":     "https://github.com/reo-eveleth/coyote-spring-sports-quiz/blob/main/img/logos/uslw.png",
+  "USL2 Northern California": "https://github.com/reo-eveleth/coyote-spring-sports-quiz/blob/main/img/logos/usl2.png",
+  "Golden State Valkyries": "https://github.com/reo-eveleth/coyote-spring-sports-quiz/blob/main/img/logos/valks.png",
+  "Roller Derby": "https://github.com/reo-eveleth/coyote-spring-sports-quiz/blob/main/img/logos/derby.jpg"
 };
 
 const TEAM_INFO = {
-  "Oakland Roots":      { desc: "Opening day March 14th at the Oakland Coliseum, <a href=
-  "tickets here">https://seatgeek.com/oakland-roots-sc-tickets/usl/2026-03-14-7-pm/17941729</a href> ($42+) 〰️ Sigh, okay, listen. The Roots have been disappointing for the last few years. After last season, the club shook things up and hired a new coach who has brought in a few new, well established players who could be "difference makers" in sports parlance (aka they are good). They're playing at the Coliseum again, which is way cooler than when they played out in Hayward even if the actual venue and concessions can be a bit... let's say scrappy at times. If you want to hop into a team that's struggling, but that could turn things around this season, this is your best bet. And no one can deny that the Roots have some of the [best merch in the Bay](https://shop.oaklandrootssc.com/collections/oakland-roots-sc-2). "},
+  "Oakland Roots":      { desc: "Opening day March 14th at the Oakland Coliseum, [tickets here](https://seatgeek.com/oakland-roots-sc-tickets/usl/2026-03-14-7-pm/17941729) ($42+) 〰️ Sigh, okay, listen. The Roots have been disappointing for the last few years. After last season, the club shook things up and hired a new coach who has brought in a few new, well established players who could be \"difference makers\"* in sports parlance (aka they are good). They're playing at the Coliseum again, which is way cooler than when they played out in Hayward even if the actual venue and concessions can be a bit... let's say scrappy at times. If you want to hop into a team that's struggling, but that could turn things around this season, this is your best bet. And no one can deny that the Roots have some of the [best merch in the Bay](https://shop.oaklandrootssc.com/collections/oakland-roots-sc-2). "},
   "BayFC": { desc: "Opening day March 14th at Paypal Park in San Jose, [tickets here](https://www.tixr.com/groups/bayfc/events/bay-fc-vs-denver-summit-fc-172842) (~$55+)〰️ Perhaps this year BayFC will figure out its identity as a team? We've got a new coach (finally) in Emma Coates, and some new faces on the roster (hello Claire Hutton) plus some absolutely superstars returning (I demand you watch [this Racheal Kundananji highlight reel this instant](https://www.youtube.com/watch?v=4jjR4UohsMg)). Will it all come together this season? I'm excited to find out! PayPal Park is a lovely soccer watching experience, at the very least. Plus, this is an extra cool opening game because it's against Denver Summit FC, a brand new team in the NWSL this year. Expansion vs expansion baby!" },
-  "Bay Area Falcons":         { desc: "Opening day March 28th at Tiger Stadium at Fremont High School, [tickets here](https://www.falconsultimate.com/event-details/bay-falcons-vs-az-sidewinders-1) (~$18) 〰️ Does the idea of shouting "HUCK IT" appeal to you? Well I've got great news. The Falcons are back! Come watch the Bay's ultimate frisbee team in action. Don't know the rules of ultimate frisbee? Don't worry! Often at games the announcer walks people through the game and explains it as things go. Is this annoying for people who *do* know the rules to ultimate? Probably a little, but hey, getting more people into your niche sport is always going to involve some pain and suffering. (Trust me, I know, I'm a volleyball guy.)" },
+  "Bay Area Falcons":         { desc: "Opening day March 28th at Tiger Stadium at Fremont High School, [tickets here](https://www.falconsultimate.com/event-details/bay-falcons-vs-az-sidewinders-1) (~$18) 〰️ Does the idea of shouting \"HUCK IT\" appeal to you? Well I've got great news. The Falcons are back! Come watch the Bay's ultimate frisbee team in action. Don't know the rules of ultimate frisbee? Don't worry! Often at games the announcer walks people through the game and explains it as things go. Is this annoying for people who *do* know the rules to ultimate? Probably a little, but hey, getting more people into your niche sport is always going to involve some pain and suffering. (Trust me, I know, I'm a volleyball guy.)" },
   "Golden State Storm":      { desc: "Opening day March 28th at Laney Field, [tickets here](https://tickets.fastbreak.ai/attend/golden-state-storm-ahdy4vqzicybanzl98x4/march-28-san-diego-rebellion-at-golden-state-storm) (~$25 in advance, $30 at the door) 〰️ ***Airhorn noise*** Brand new team alert! This is the first year for the Golden Gate Storm, a women's professional tackle football team that will be playing in the Women's National Football Conference (WNFC). Before this year, the closest team in the WNFC was down in Los Angeles, but now Bay Area football fans can rock up to Laney Field in Oakland to see women juke, tackle, pass, and more. Will they tush push? Only time will tell. If you want to study up before the game, the [team's Instagram](https://www.instagram.com/goldenstatestorm/) has profiles of some of their key players. If you like watching hella strong women, this team is for you." },
   "Bay Area Blasters":      { desc: "April 18-19, Fremont  [tickets here](https://tickets.mltt.com/event/championship-semifinal-1-sat-apr-18-1-00-pm-pt-rn3nqx) ($25-$45) 〰️ I debated putting this one on the quiz because there's only one weekend you can go see this team play, but you know what, fuck it, *it's professional table tennis time baby!!!* Yes, professional table tennis. And yes, the Bay Area has a team called the Bay Area Blasters. Last year we finished first in the Major League Table Tennis West Division so we have a good chance (I think?) of making the finals that are being hosted in Fremont this year. Even if they don't, I suspect that the finals of professional table tennis will be fun to watch. How do they do that with the ball? I truly do not know, but I am ready to be impressed." },
-  "Oakland Spiders":    { desc: "Opening day April 26th at Tiger Stadium at Fremont High School, [tickets here](https://oaklandspiders.com/collections/tickets_memberships/products/4-26-2026-oregon-steel-vs-oakland-spiders) (~$25) 〰️ This team is like the Falcons, but men (booo). Just kidding, the Spiders are very fun to watch and also very good at ultimate frisbee. Ultimate has a reputation for being a little bit goofy and fun loving (traditionally, ultimate games are un-refereed, and the players have to sort out fouls themselves). That is not the case in the [Ultimate Frisbee Association](https://watchufa.com/ "Ultimate Frisbee Association Website") and so the games can get intense and exciting. Plus, they recently collaborated with Oaklandish, so all their merch is [extremely good](https://www.oaklandish.com/collections/oakland-spiders). And they're [on the right side of history](https://oaklandspiders.com/pages/community-resources-how-to-respond-to-i-c-e), unlike many sports teams. But perhaps my favorite thing about the Spiders is their motto: "eight legs, one heart." LFGx8." },
+  "Oakland Spiders":    { desc: "Opening day April 26th at Tiger Stadium at Fremont High School, [tickets here](https://oaklandspiders.com/collections/tickets_memberships/products/4-26-2026-oregon-steel-vs-oakland-spiders) (~$25) 〰️ This team is like the Falcons, but men (booo). Just kidding, the Spiders are very fun to watch and also very good at ultimate frisbee. Ultimate has a reputation for being a little bit goofy and fun loving (traditionally, ultimate games are un-refereed, and the players have to sort out fouls themselves). That is not the case in the [Ultimate Frisbee Association](https://watchufa.com/) and so the games can get intense and exciting. Plus, they recently collaborated with Oaklandish, so all their merch is [extremely good](https://www.oaklandish.com/collections/oakland-spiders). And they're [on the right side of history](https://oaklandspiders.com/pages/community-resources-how-to-respond-to-i-c-e), unlike many sports teams. But perhaps my favorite thing about the Spiders is their motto: \"eight legs, one heart.\" LFGx8." },
   "USL2 Northern California":        { desc: "Opening day May 3rd at Cox Stadium, SF State, [tickets here](https://events.humanitix.com/sf-city-vs-san-juan) (~$5-10) 〰️ Are you the kind of person who wants to be able to go to ALL the games? Like literally all of them. Well in that case, it's time to pick a USL2 NorCal team. The men's wing of the USL subdivision has eight teams scattered across Northern California: SF, Oakland, Marin, Davis, San Jose and more. Opening day features San Francisco City FC (who has far and away the best [merch](https://shop.sfcityfc.com/) in the division) against San Juan SC. If you're a Roots fan, this year their development team (Project 510) is playing in this league, so you can see younger players the team has their eye on and is developing. Plus, games are down right affordable!" },
   "Bay Breakers":        { desc: "Opening day is May 3rd in Sacramento, [tickets here](https://www.universe.com/events/bay-breakers-vs-denver-onyx-tickets-ZNJTB2) ($30-50) 〰️ Is Sacramento the Bay Area? No, not really. But listen, last year the Breakers played in *Lodi*. So they're getting closer? And I'm really excited about this team and it's my quiz so you're just going to have to be okay with it! Women's rugby had a breakout moment in 2024 after the Paris Olympics (thank you Ilona Maher) and is absolutely incredible to watch, along with being queer as hell (54 out queer players competed in last year's Women's Rugby World Cup). Unfortunately, the sport has also been struggling with internal transphobia for years. [Just last week](https://www.outsports.com/2026/3/2/24129553/usa-rugby-trans-athlete-policy-women-division/), USA Rugby officially banned trans women from competing in the women's division. Thankfully, Women's Elite Rugby, the league that the Breakers play in, was created explicitly as a more inclusive option that welcomes players of all gender expressions and identities. To which we say: let's fucking gooooo. See you in Sacramento friends!" },
   "USLW Northern California":     { desc: "opening day May 9th at Cardinale Stadium @ CSUMB, [tickets here](https://www.montereybayfc.com/tickets/) (not on sale yet but will be soon, I'm told) (~$15-40) 〰️ Support super local women's sports and have a good time doing it. The USLW is the women's side of the USL, and the NorCal division is stacked with talent across seven teams in the region — from Oakland to SF to Monterey Bay. (Full disclosure: I'm a season ticket holder for the [Oakland Soul](https://www.oaklandsoulsc.com/), who have an incredibly fun game day experience and a great supporters group.) A cool thing about the USLW is that it's a league that college players can participate in in the offseason, so you get to see (and root for) players early in their careers and watch them develop. Pick the team closest to you and get a front row seat to some really cool, young talent." },
-  "Golden State Valkyries":        { desc: "Opening day is May 10th at Chase Center, [tickets here](https://www.ticketmaster.com/event/1C006435CB0D35E0?brand=valkyries&artistid=3369949&wt.mc_id=WNBA_TEAM_GS_SCHED_PG_GM1&utm_source=WNBA.com&utm_medium=client&utm_campaign=WNBA_TEAM_GS&utm_content=SCHED_PG_GM1) ($100) 〰️ You already probably know about the Valkyries, but leaving them off this list would be a sports crime. I confess that I was a skeptic of the whole "Ballhalla" thing, but I have been converted.  Tickets are expensive as hell, but the game day experience is legit. Last season, they had Angela Davis bang the opening drum. They have a great (furry approved) mascot. Every time they ask the entire audience to "put your V's up" I cackle with gay delight. Now the WNBA needs to stop being greedy and pay the players what they're worth, so we can fully enjoy this season." },
-  "Roller Derby Playoffs":        { desc: "May 15-17 at Richmond Memorial Auditorium, [tickets here](https://www.eventbrite.com/e/wftda-north-america-playoffs-tickets-1980682011214)  ($40-$150) 〰️ I've already written [a whole article about why you should get into roller derby](https://www.coyotemedia.org/a-home-for-misfits-why-roller-derby-might-be-your-new-favorite-sport/)! It's fast, intense, and yes, perhaps a little bit confusing but in a fun way. The community cannot be beat, the vibes are impeccable, and the sport is one of the most inclusive you'll ever find. And beyond the colorful makeup and wacky derby names, there is a lot of genuine athleticism on hand — technical skating, strategic thinking, intense strength. It's not easy to watch roller derby in person regularly, since the schedules are a bit all over the place, but this May there is a great opportunity to get spoiled for derby greatness: the [WFTDA 2026 North America Playoffs](https://www.bayareaderby.com/event/wftda-north-america-playoffs-2026-hosted-by-bad) are coming to the Richmond Memorial Auditorium, hosted by Bay Area Derby. Come see 12 of the best roller derby leagues in the entire nation square off for a chance to go to the Global Championships in Sweden!" },
+  "Golden State Valkyries":        { desc: "Opening day is May 10th at Chase Center, [tickets here](https://www.ticketmaster.com/event/1C006435CB0D35E0?brand=valkyries&artistid=3369949&wt.mc_id=WNBA_TEAM_GS_SCHED_PG_GM1&utm_source=WNBA.com&utm_medium=client&utm_campaign=WNBA_TEAM_GS&utm_content=SCHED_PG_GM1) ($100) 〰️ You already probably know about the Valkyries, but leaving them off this list would be a sports crime. I confess that I was a skeptic of the whole Ballhalla thing, but I have been converted.  Tickets are expensive as hell, but the game day experience is legit. Last season, they had Angela Davis bang the opening drum. They have a great (furry approved) mascot. Every time they ask the entire audience to \"put your V's up\" I cackle with gay delight. Now the WNBA needs to stop being greedy and pay the players what they're worth, so we can fully enjoy this season."},
+  "Roller Derby Playoffs": {desc: "May 15-17 at Richmond Memorial Auditorium, [tickets here](https://www.eventbrite.com/e/wftda-north-america-playoffs-tickets-1980682011214)  ($40-$150) 〰️ I've already written [a whole article about why you should get into roller derby](https://www.coyotemedia.org/a-home-for-misfits-why-roller-derby-might-be-your-new-favorite-sport/)! It's fast, intense, and yes, perhaps a little bit confusing but in a fun way. The community cannot be beat, the vibes are impeccable, and the sport is one of the most inclusive you'll ever find. And beyond the colorful makeup and wacky derby names, there is a lot of genuine athleticism on hand — technical skating, strategic thinking, intense strength. It's not easy to watch roller derby in person regularly, since the schedules are a bit all over the place, but this May there is a great opportunity to get spoiled for derby greatness: the [WFTDA 2026 North America Playoffs](https://www.bayareaderby.com/event/wftda-north-america-playoffs-2026-hosted-by-bad) are coming to the Richmond Memorial Auditorium, hosted by Bay Area Derby. Come see 12 of the best roller derby leagues in the entire nation square off for a chance to go to the Global Championships in Sweden!" },
 };
 
 // ============================================================
@@ -740,8 +695,8 @@ const TEAM_INFO = {
 // YouTube video ID is the part after ?v= in the URL
 // ============================================================
 const MEDIA = {
-  // Q1: Food images — upload to img/food/ folder
-  food: {
+  // Q1: Pick one: (mascots)
+  mascot: {
     "Ottawa Charge":        "https://365hockeygirl.github.io/pwhl-quiz/img/food/ottawa.png",
     "Montreal Victoire":    "https://365hockeygirl.github.io/pwhl-quiz/img/food/montreal.png",
     "New York Sirens":      "https://365hockeygirl.github.io/pwhl-quiz/img/food/newyork.png",
