@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The COYOTE Spring Sports Quiz</title>
+<meta property="og:title" content="The COYOTE Spring Sports Quiz" />
+<meta property="og:description" content="Which sport should you get really into this spring? Take the quiz to find out!" />
+<meta property="og:image" content="``REPLACE WITH HEADER IMAGE``" />
+<meta property="og:url" content="https://365hockeygirl.github.io/pwhl-quiz/pwhl-team-picker.html" />
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #5170ff, #ff66c4);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px;
+    transition: background 1.2s ease;
+  }
+
+  body.result-mode {
+    background: #000;
+  }
+  
+.share-buttons {
+  margin-bottom: 24px;
+}
+
+.share-btn {
+  background: rgba(255,255,255,0.15);
+  border: 1.5px solid rgba(255,255,255,0.5);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 10px;
+  margin: 4px;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+}
+
+.share-btn:hover {
+  background: rgba(255,255,255,0.3);
+}
+
+  #sparkle-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .quiz {
+    position: relative;
+    z-index: 1;
+    max-width: 520px;
+    width: 100%;
+  }
+
+  h1 {
+    font-family: 'Lora', serif;
+    font-size: 26px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 6px;
+    text-align: center;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    color: rgba(255,255,255,0.75);
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  .progress {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 28px;
+  }
+
+  .progress-dot {
+    flex: 1;
+    height: 3px;
+    background: rgba(255,255,255,0.3);
+    border-radius: 99px;
+    transition: background 0.3s;
+  }
+
+  .progress-dot.done { background: #fff; }
+
+  .question-num {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 8px;
+  }
+
+  .question-text {
+    font-family: 'Lora', serif;
+    font-size: 20px;
+    color: #fff;
+    margin-bottom: 20px;
+    line-height: 1.4;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* 2-column grid for image options */
+  .options.image-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .opt {
+    background: rgba(255,255,255,0.15);
+    border: 1.5px solid rgba(255,255,255,0.35);
+    border-radius: 10px;
+    padding: 12px 16px;
+    cursor: pointer;
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    color: #fff;
+    text-align: left;
+    transition: border-color 0.2s, background 0.2s;
+    line-height: 1.4;
+    width: 100%;
+  }
+
+  /* Image option style */
+  .opt.has-image {
+    padding: 0;
+    overflow: hidden;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .opt.has-image .opt-img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+    border-radius: 8px 8px 0 0;
+  }
+
+  .opt.has-image .opt-label {
+    padding: 8px 10px;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
+  .opt.has-image .opt-sub {
+    font-size: 11px;
+    color: rgba(255,255,255,0.65);
+    padding: 0 10px 8px;
+    display: block;
+  }
+
+  .opt:hover { border-color: rgba(255,255,255,0.8); background: rgba(255,255,255,0.22); }
+
+  .opt.selected {
+    border: 2.5px solid transparent;
+    background-clip: padding-box;
+    outline: 2.5px solid #ff66c4;
+    outline-offset: -2px;
+    background: rgba(255, 102, 196, 0.25);
+    font-weight: 600;
+    box-shadow: 0 0 16px rgba(255, 102, 196, 0.5);
+  }
+
+  .opt.has-image.selected .opt-label {
+    color: #fff;
+  }
+
+  /* Checkmark badge on selected image options */
+  .opt.has-image {
+    position: relative;
+  }
+
+  .opt.has-image.selected::after {
+    content: '✓';
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: #ff66c4;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 24px;
+    text-align: center;
+  }
+
+  .opt .opt-sub {
+    display: block;
+    font-size: 12px;
+    color: rgba(255,255,255,0.65);
+    margin-top: 2px;
+    font-weight: 400;
+  }
+
+  /* Spotify embed option */
+  .opt.has-video {
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .opt.has-video .opt-video {
+    width: 100%;
+    height: 80px;
+    border: none;
+    display: block;
+    border-radius: 8px 8px 0 0;
+  }
+
+  .opt.has-video .opt-label {
+    padding: 10px 14px 4px;
+    font-size: 14px;
+  }
+
+  .opt.has-video .opt-sub {
+    padding: 0 14px 10px;
+    display: block;
+    font-size: 12px;
+    color: rgba(255,255,255,0.65);
+  }
+
+  .btn-next {
+    margin-top: 20px;
+    width: 100%;
+    padding: 13px;
+    background: #fff;
+    color: #5170ff;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+
+  .btn-next:disabled { opacity: 0.4; cursor: not-allowed; }
+  
+  /* ---- TITLE SCREEN ---- */
+  #title-screen {
+    text-align: center;
+  }
+
+  body.title-mode {
+    background: #000;
+  }
+
+  .title-screen-h1 {
+    font-family: 'Lora', serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 6px;
+    text-align: center;
+  }
+
+  .title-logo-img {
+    display: block;
+    margin: 32px auto 0 auto;
+    height: 60px;
+    width: auto;
+  }
+
+  .team-logo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 32px auto;
+    max-width: 420px;
+  }
+
+  .team-logo-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .team-logo-item img {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    animation: titleFloat var(--float-duration) ease-in-out infinite;
+    animation-delay: var(--float-delay);
+    filter: drop-shadow(0 0 10px var(--glow-color)) drop-shadow(0 0 20px var(--glow-color));
+  }
+
+  @keyframes titleFloat {
+    0%, 100% { transform: translateY(0px); }
+    50%       { transform: translateY(-8px); }
+  }
+
+  .btn-take-quiz {
+    display: inline-block;
+    background: linear-gradient(135deg, #5170ff, #ff66c4);
+    color: #fff;
+    border: none;
+    padding: 14px 40px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-family: 'Lora', serif;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+    transition: opacity 0.2s;
+  }
+
+  .btn-take-quiz::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 60%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+    animation: shimmer 2s infinite;
+  }
+
+  .btn-take-quiz:hover { opacity: 0.88; }
+
+  /* Zoom-in transition when entering quiz */
+  @keyframes zoomIn {
+    0%   { transform: scale(0.85); opacity: 0; }
+    100% { transform: scale(1);    opacity: 1; }
+  }
+
+  .zoom-in {
+    animation: zoomIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+.social-footer {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin: 28px 0 10px;
+}
+
+.social-footer a {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  color: white;
+  text-decoration: none;
+
+  background: linear-gradient(135deg, #5170ff, #ff66c4);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.social-footer a:hover {
+  transform: translateY(-2px);
+  opacity: 0.85;
+}
+
+.social-footer svg {
+  width: 20px;
+  height: 20px;
+}
+
+  .result { display: none; text-align: center; }
+
+  .result-logo {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    margin: 20px auto 28px;
+    display: block;
+  }
+
+  .result h2 {
+    font-family: 'Lora', serif;
+    font-size: 28px;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+
+  .result p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.7;
+    margin-bottom: 28px;
+    max-width: 380px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+
+    color: rgba(255,255,255,0.65);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+
+  .a-value {
+    font-size: 14px;
+    color: #fff;
+    font-weight: 500;
+  }
+
+  .a-label {
+    color: rgba(255,255,255,0.65);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+
+  .a-value {
+    font-size: 14px;
+    color: #fff;
+    font-weight: 500;
+  }
+
+  .loading {
+    display: none;
+    text-align: center;
+    padding: 60px 0;
+  }
+
+  .loading-text {
+    font-family: 'Lora', serif;
+    font-size: 24px;
+    color: #fff;
+    line-height: 1.6;
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 2px solid rgba(255,255,255,0.8);
+    width: 0;
+    max-width: calc(100vw - 48px);
+    margin: 0 auto;
+    animation: typewriter 2s steps(40) 0.3s forwards, blink 0.7s step-end infinite;
+  }
+
+  .loading-sig {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: rgba(255,255,255,0.75);
+    margin-top: 14px;
+    opacity: 0;
+    animation: fadeIn 0.5s ease 2.4s forwards;
+  }
+
+  @keyframes typewriter {
+    from { width: 0; }
+    to   { width: 29ch; }
+  }
+
+  @keyframes blink {
+    50% { border-color: transparent; }
+  }
+
+  @media (max-width: 420px) {
+    .loading-text {
+      font-size: 18px;
+    }
+  }
+
+  @keyframes blink {
+    50% { border-color: transparent; }
+  }
+
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+
+  .spiral-container {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto;
+  }
+
+  .btn-subscribe {
+    display: inline-block;
+    background: linear-gradient(135deg, #5170ff, #ff66c4);
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 28px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+
+  .btn-subscribe:hover { opacity: 0.85; }
+
+  .btn-restart {
+    background: transparent;
+    border: 1.5px solid rgba(255,255,255,0.6);
+    color: #fff;
+    padding: 10px 28px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-restart::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+    animation: shimmer 2.5s infinite;
+  }
+
+  @keyframes shimmer {
+    0%   { left: -100%; }
+    100% { left: 200%; }
+  }
+
+  .btn-restart:hover { background: rgba(255,255,255,0.1); }
+  
+  /* FLOAT + HALO EFFECT FOR RESULT LOGO */
+
+.result-logo {
+  position: relative;
+  z-index: 1;
+  animation: logoFloat 4s ease-in-out infinite;
+  margin-top: 24px;
+  margin-bottom: 24px;
+}
+
+/* glowing gradient halo behind logo */
+.result-logo::before {
+  content: "";
+  position: absolute;
+  inset: -18px;
+  border-radius: 50%;
+  z-index: -1;
+
+  background: radial-gradient(
+    circle,
+    rgba(255,102,196,0.6) 0%,
+    rgba(81,112,255,0.45) 40%,
+    rgba(255,255,255,0.15) 65%,
+    transparent 75%
+  );
+
+  filter: blur(12px);
+  animation: haloPulse 5s ease-in-out infinite;
+}
+
+/* floating motion */
+@keyframes logoFloat {
+  0%, 100% { transform: translateY(0px); }
+  50%      { transform: translateY(-10px); }
+}
+
+/* gentle glow pulse */
+@keyframes haloPulse {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50%      { opacity: 1;   transform: scale(1.08); }
+
+}
+
+  /* Result screen answer summaries with gradient accents */
+  .answer-summary {
+    background: rgba(255,255,255,0.08);
+    border: 1.5px solid rgba(255,255,255,0.3);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    text-align: left;
+  }
+
+  .answer-summary:last-child { margin-bottom: 0; }
+
+  #r-answers {
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  .answers-title {
+    font-family: 'Lora', serif;
+    font-size: 19px;
+    font-weight: 600;
+    color: #fff !important;
+    text-align: center;
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="sparkle-canvas"></canvas>
+
+<div class="quiz">
+
+  <!-- TITLE SCREEN -->
+  <div id="title-screen">
+    <h1 class="title-screen-h1">PWHL Team Personality Test✨</h1>
+    <div class="team-logo-grid" id="title-logo-grid"></div>
+    <button class="btn-take-quiz" onclick="enterQuiz()">take the quiz! 🔮</button>
+    <a href="https://www.youtube.com/shorts/92FS6VKtzFI" target="_blank" rel="noopener" title="🎉"><img src="https://365hockeygirl.github.io/pwhl-quiz/365HGWhite.png" alt="365 Hockey Girl" class="title-logo-img" /></a>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz-wrapper" style="display:none;">
+    <h1>PWHL Team Personality Test✨</h1>
+    
+  <div id="quiz-body">
+    <div class="progress" id="progress"></div>
+    <div class="question-num" id="q-num"></div>
+    <div class="question-text" id="q-text"></div>
+    <div class="options" id="q-options"></div>
+    <button class="btn-next" id="btn-next" disabled onclick="next()">Next →</button>
+  </div>
+
+  <div class="loading" id="loading" style="display:none;">
+    <div class="loading-text">finding your perfect team ✨</div>
+    <div class="loading-sig">— 365 Hockey Girl</div>
+  </div>
+
+  <div class="result" id="result">
+    <img class="result-logo" id="r-logo" src="" alt="Team logo" />
+    <h2 id="r-team"></h2>
+    <p id="r-desc"></p>
+
+  <a href="https://www.youtube.com/shorts/92FS6VKtzFI" target="_blank" rel="noopener" title="🎉"><img src="https://365hockeygirl.github.io/pwhl-quiz/365HGWhite.png" alt="365 Hockey Girl" style="display:block; margin: 0 auto 16px; height: 60px; width: auto; filter: drop-shadow(0 0 10px rgba(255,102,196,0.7)) drop-shadow(0 0 20px rgba(81,112,255,0.5));" /></a>
+        <!-- SHARE BUTTONS -->
+<div class="share-buttons">
+  <p style="color:#fff; margin-bottom:10px;">Share your result ✨</p>
+
+  <button class="share-btn" onclick="shareBluesky()">🦋 Bluesky</button>
+  <button class="share-btn" onclick="shareTwitter()">🐦 Twitter</button>
+  <button class="share-btn" onclick="shareSMS()">📱 Text</button>
+  <button class="share-btn" onclick="copyLink()">🔗 Copy link</button>
+</div>
+    <a class="btn-subscribe" href="https://365hockeygirl.beehiiv.com/subscribe?utm_source=pwhl-quiz&utm_medium=quiz&utm_campaign=team-picker" target="_blank" rel="noopener">subscribe to my newsletter 💌</a>
+    <br><br>
+    <a class="btn-subscribe" href="https://discord.gg/HSZEx8MBnh" target="_blank" rel="noopener">live game chat on discord 👾</a>
+    <br><br>
+    
+    <div id="ig-embed-wrapper"></div>
+
+    <div style="background:rgba(255,255,255,0.08);border-radius:12px;padding:16px;margin-bottom:24px;max-width:380px;margin-left:auto;margin-right:auto;position:relative;">
+      <div style="position:absolute;inset:0;border-radius:12px;padding:1px;background:linear-gradient(135deg,#5170ff,#ff66c4);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;"></div>
+      <div class="answers-title" style="color:#fff !important;">Your answers:</div>
+      <div id="r-answers"></div>
+    </div>
+
+    <button class="btn-restart" onclick="restart()">Start over</button>
+    
+    <!-- SOCIAL ICONS -->
+<p style="text-align:center; color:rgba(255,255,255,0.7); font-size:13px; margin-top:32px; margin-bottom:12px; letter-spacing:0.5px;">find me on social media!</p>
+<div class="social-footer">
+  <a href="https://www.instagram.com/365_hockeygirl/" target="_blank" aria-label="Instagram">
+    <!-- Instagram SVG -->
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V7c0-2.8-2.2-5-5-5H7zm5 5a5 5 0 110 10 5 5 0 010-10zm6.5-.8a1.3 1.3 0 11-2.6 0 1.3 1.3 0 012.6 0zM12 9a3 3 0 100 6 3 3 0 000-6z"/>
+    </svg>
+  </a>
+
+  <a href="https://www.tiktok.com/@365_hockeygirl" target="_blank" aria-label="TikTok">
+    <!-- TikTok SVG -->
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M16 3c.3 1.7 1.7 3 3.5 3.2v2.3c-1.4-.1-2.7-.6-3.5-1.3v7.6a5.5 5.5 0 11-5.5-5.5c.3 0 .6 0 .9.1v2.3a3.2 3.2 0 102.3 3.1V3h2.3z"/>
+    </svg>
+  </a>
+
+  <a href="https://www.youtube.com/@365HockeyGirl" target="_blank" aria-label="YouTube">
+    <!-- YouTube SVG -->
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M23 7s-.2-1.6-.8-2.3c-.7-.9-1.5-.9-1.9-1C17.7 3.5 12 3.5 12 3.5h0s-5.7 0-8.3.2c-.4 0-1.2.1-1.9 1C1.2 5.4 1 7 1 7S.8 8.9.8 10.7v1.6C.8 14 .9 15.9.9 15.9s.2 1.6.8 2.3c.7.9 1.6.9 2 .9 1.5.1 6.3.2 8.3.2s6.8 0 8.3-.2c.4 0 1.2-.1 1.9-1 .6-.7.8-2.3.8-2.3s.1-1.9.1-3.7v-1.6C23.2 8.9 23 7 23 7zM9.8 14.8V8.8l5.5 3-5.5 3z"/>
+    </svg>
+  </a>
+</div><!-- end social footer -->
+  </div><!-- end quiz-wrapper -->
+</div><!-- end quiz -->
+
+<script>
+const TEAMS = [
+  "Oakland Roots","BayFC","Bay Area Falcons","Golden State Storm",
+  "Bay Area Blasters","Oakland Spiders","Bay Breakers","USLW Northern California", "USL2 Northern California", "Golden State Valkyries", "Roller Derby"
+];
+
+const LOGOS = {
+  "Seattle Torrent":      "https://res.cloudinary.com/pwhl-low/image/upload/c_fill,w_624/q_auto/f_auto/SEA-t-11.4.25-logo-RGB-Lock-up-Primary_qhe8r8",
+  "Vancouver Goldeneyes": "https://res.cloudinary.com/pwhl-low/image/upload/c_fill,w_624/q_auto/f_auto/VAN-GE-11.4.25-LockupDark",
+  "Boston Fleet":         "https://res.cloudinary.com/pwhl-low/image/upload/c_auto,h_96/q_auto/f_auto/PWHL-Boston-Fleet-Emblem_Primary_qv37gu",
+  "New York Sirens":      "https://res.cloudinary.com/pwhl-low/image/upload/c_auto,h_144/q_auto/f_auto/PWHLNewYorkSirens-Logo-Primary_blqcfe",
+  "Minnesota Frost":      "https://res.cloudinary.com/pwhl-low/image/upload/c_auto,h_96/q_auto/f_auto/PWHLMinnesotaFrost-Logo-Primary_qgglsu",
+  "Montreal Victoire":    "https://res.cloudinary.com/pwhl-low/image/upload/PWHL_Montreal_Victoire_Emblem_Primary-cropped_ptiglw",
+  "Ottawa Charge":        "https://res.cloudinary.com/pwhl-low/image/upload/c_auto,h_144/q_auto/f_auto/OttawaChargeLogo_umto9w",
+  "Toronto Sceptres":     "https://res.cloudinary.com/pwhl-low/image/upload/PWHL_Toronto_Sceptres_Emblem_Primary_qohlxz"
+};
+
+const TEAM_INFO = {
+  "Oakland Roots":      { desc: "Opening day March 14th at the Oakland Coliseum, <a href=
+  "tickets here">https://seatgeek.com/oakland-roots-sc-tickets/usl/2026-03-14-7-pm/17941729</a href> ($42+) 〰️ Sigh, okay, listen. The Roots have been disappointing for the last few years. After last season, the club shook things up and hired a new coach who has brought in a few new, well established players who could be "difference makers" in sports parlance (aka they are good). They're playing at the Coliseum again, which is way cooler than when they played out in Hayward even if the actual venue and concessions can be a bit... let's say scrappy at times. If you want to hop into a team that's struggling, but that could turn things around this season, this is your best bet. And no one can deny that the Roots have some of the [best merch in the Bay](https://shop.oaklandrootssc.com/collections/oakland-roots-sc-2). "},
+  "BayFC": { desc: "Opening day March 14th at Paypal Park in San Jose, [tickets here](https://www.tixr.com/groups/bayfc/events/bay-fc-vs-denver-summit-fc-172842) (~$55+)〰️ Perhaps this year BayFC will figure out its identity as a team? We've got a new coach (finally) in Emma Coates, and some new faces on the roster (hello Claire Hutton) plus some absolutely superstars returning (I demand you watch [this Racheal Kundananji highlight reel this instant](https://www.youtube.com/watch?v=4jjR4UohsMg)). Will it all come together this season? I'm excited to find out! PayPal Park is a lovely soccer watching experience, at the very least. Plus, this is an extra cool opening game because it's against Denver Summit FC, a brand new team in the NWSL this year. Expansion vs expansion baby!" },
+  "Bay Area Falcons":         { desc: "Opening day March 28th at Tiger Stadium at Fremont High School, [tickets here](https://www.falconsultimate.com/event-details/bay-falcons-vs-az-sidewinders-1) (~$18) 〰️ Does the idea of shouting "HUCK IT" appeal to you? Well I've got great news. The Falcons are back! Come watch the Bay's ultimate frisbee team in action. Don't know the rules of ultimate frisbee? Don't worry! Often at games the announcer walks people through the game and explains it as things go. Is this annoying for people who *do* know the rules to ultimate? Probably a little, but hey, getting more people into your niche sport is always going to involve some pain and suffering. (Trust me, I know, I'm a volleyball guy.)" },
+  "Golden State Storm":      { desc: "Opening day March 28th at Laney Field, [tickets here](https://tickets.fastbreak.ai/attend/golden-state-storm-ahdy4vqzicybanzl98x4/march-28-san-diego-rebellion-at-golden-state-storm) (~$25 in advance, $30 at the door) 〰️ ***Airhorn noise*** Brand new team alert! This is the first year for the Golden Gate Storm, a women's professional tackle football team that will be playing in the Women's National Football Conference (WNFC). Before this year, the closest team in the WNFC was down in Los Angeles, but now Bay Area football fans can rock up to Laney Field in Oakland to see women juke, tackle, pass, and more. Will they tush push? Only time will tell. If you want to study up before the game, the [team's Instagram](https://www.instagram.com/goldenstatestorm/) has profiles of some of their key players. If you like watching hella strong women, this team is for you." },
+  "Bay Area Blasters":      { desc: "April 18-19, Fremont  [tickets here](https://tickets.mltt.com/event/championship-semifinal-1-sat-apr-18-1-00-pm-pt-rn3nqx) ($25-$45) 〰️ I debated putting this one on the quiz because there's only one weekend you can go see this team play, but you know what, fuck it, *it's professional table tennis time baby!!!* Yes, professional table tennis. And yes, the Bay Area has a team called the Bay Area Blasters. Last year we finished first in the Major League Table Tennis West Division so we have a good chance (I think?) of making the finals that are being hosted in Fremont this year. Even if they don't, I suspect that the finals of professional table tennis will be fun to watch. How do they do that with the ball? I truly do not know, but I am ready to be impressed." },
+  "Oakland Spiders":    { desc: "Opening day April 26th at Tiger Stadium at Fremont High School, [tickets here](https://oaklandspiders.com/collections/tickets_memberships/products/4-26-2026-oregon-steel-vs-oakland-spiders) (~$25) 〰️ This team is like the Falcons, but men (booo). Just kidding, the Spiders are very fun to watch and also very good at ultimate frisbee. Ultimate has a reputation for being a little bit goofy and fun loving (traditionally, ultimate games are un-refereed, and the players have to sort out fouls themselves). That is not the case in the [Ultimate Frisbee Association](https://watchufa.com/ "Ultimate Frisbee Association Website") and so the games can get intense and exciting. Plus, they recently collaborated with Oaklandish, so all their merch is [extremely good](https://www.oaklandish.com/collections/oakland-spiders). And they're [on the right side of history](https://oaklandspiders.com/pages/community-resources-how-to-respond-to-i-c-e), unlike many sports teams. But perhaps my favorite thing about the Spiders is their motto: "eight legs, one heart." LFGx8." },
+  "USL2 Northern California":        { desc: "Opening day May 3rd at Cox Stadium, SF State, [tickets here](https://events.humanitix.com/sf-city-vs-san-juan) (~$5-10) 〰️ Are you the kind of person who wants to be able to go to ALL the games? Like literally all of them. Well in that case, it's time to pick a USL2 NorCal team. The men's wing of the USL subdivision has eight teams scattered across Northern California: SF, Oakland, Marin, Davis, San Jose and more. Opening day features San Francisco City FC (who has far and away the best [merch](https://shop.sfcityfc.com/) in the division) against San Juan SC. If you're a Roots fan, this year their development team (Project 510) is playing in this league, so you can see younger players the team has their eye on and is developing. Plus, games are down right affordable!" },
+  "Bay Breakers":        { desc: "Opening day is May 3rd in Sacramento, [tickets here](https://www.universe.com/events/bay-breakers-vs-denver-onyx-tickets-ZNJTB2) ($30-50) 〰️ Is Sacramento the Bay Area? No, not really. But listen, last year the Breakers played in *Lodi*. So they're getting closer? And I'm really excited about this team and it's my quiz so you're just going to have to be okay with it! Women's rugby had a breakout moment in 2024 after the Paris Olympics (thank you Ilona Maher) and is absolutely incredible to watch, along with being queer as hell (54 out queer players competed in last year's Women's Rugby World Cup). Unfortunately, the sport has also been struggling with internal transphobia for years. [Just last week](https://www.outsports.com/2026/3/2/24129553/usa-rugby-trans-athlete-policy-women-division/), USA Rugby officially banned trans women from competing in the women's division. Thankfully, Women's Elite Rugby, the league that the Breakers play in, was created explicitly as a more inclusive option that welcomes players of all gender expressions and identities. To which we say: let's fucking gooooo. See you in Sacramento friends!" },
+  "USLW Northern California":     { desc: "opening day May 9th at Cardinale Stadium @ CSUMB, [tickets here](https://www.montereybayfc.com/tickets/) (not on sale yet but will be soon, I'm told) (~$15-40) 〰️ Support super local women's sports and have a good time doing it. The USLW is the women's side of the USL, and the NorCal division is stacked with talent across seven teams in the region — from Oakland to SF to Monterey Bay. (Full disclosure: I'm a season ticket holder for the [Oakland Soul](https://www.oaklandsoulsc.com/), who have an incredibly fun game day experience and a great supporters group.) A cool thing about the USLW is that it's a league that college players can participate in in the offseason, so you get to see (and root for) players early in their careers and watch them develop. Pick the team closest to you and get a front row seat to some really cool, young talent." },
+  "Golden State Valkyries":        { desc: "Opening day is May 10th at Chase Center, [tickets here](https://www.ticketmaster.com/event/1C006435CB0D35E0?brand=valkyries&artistid=3369949&wt.mc_id=WNBA_TEAM_GS_SCHED_PG_GM1&utm_source=WNBA.com&utm_medium=client&utm_campaign=WNBA_TEAM_GS&utm_content=SCHED_PG_GM1) ($100) 〰️ You already probably know about the Valkyries, but leaving them off this list would be a sports crime. I confess that I was a skeptic of the whole "Ballhalla" thing, but I have been converted.  Tickets are expensive as hell, but the game day experience is legit. Last season, they had Angela Davis bang the opening drum. They have a great (furry approved) mascot. Every time they ask the entire audience to "put your V's up" I cackle with gay delight. Now the WNBA needs to stop being greedy and pay the players what they're worth, so we can fully enjoy this season." },
+  "Roller Derby Playoffs":        { desc: "May 15-17 at Richmond Memorial Auditorium, [tickets here](https://www.eventbrite.com/e/wftda-north-america-playoffs-tickets-1980682011214)  ($40-$150) 〰️ I've already written [a whole article about why you should get into roller derby](https://www.coyotemedia.org/a-home-for-misfits-why-roller-derby-might-be-your-new-favorite-sport/)! It's fast, intense, and yes, perhaps a little bit confusing but in a fun way. The community cannot be beat, the vibes are impeccable, and the sport is one of the most inclusive you'll ever find. And beyond the colorful makeup and wacky derby names, there is a lot of genuine athleticism on hand — technical skating, strategic thinking, intense strength. It's not easy to watch roller derby in person regularly, since the schedules are a bit all over the place, but this May there is a great opportunity to get spoiled for derby greatness: the [WFTDA 2026 North America Playoffs](https://www.bayareaderby.com/event/wftda-north-america-playoffs-2026-hosted-by-bad) are coming to the Richmond Memorial Auditorium, hosted by Bay Area Derby. Come see 12 of the best roller derby leagues in the entire nation square off for a chance to go to the Global Championships in Sweden!" },
+};
+
+// ============================================================
+// MEDIA — update image paths and YouTube video IDs here
+// Images should be uploaded to your GitHub repo
+// YouTube video ID is the part after ?v= in the URL
+// ============================================================
+const MEDIA = {
+  // Q1: Food images — upload to img/food/ folder
+  food: {
+    "Ottawa Charge":        "https://365hockeygirl.github.io/pwhl-quiz/img/food/ottawa.png",
+    "Montreal Victoire":    "https://365hockeygirl.github.io/pwhl-quiz/img/food/montreal.png",
+    "New York Sirens":      "https://365hockeygirl.github.io/pwhl-quiz/img/food/newyork.png",
+    "Toronto Sceptres":     "https://365hockeygirl.github.io/pwhl-quiz/img/food/toronto.png",
+    "Boston Fleet":         "https://365hockeygirl.github.io/pwhl-quiz/img/food/boston.png",
+    "Minnesota Frost":      "https://365hockeygirl.github.io/pwhl-quiz/img/food/minnesota.png",
+    "Vancouver Goldeneyes": "https://365hockeygirl.github.io/pwhl-quiz/img/food/vancouver.png",
+    "Seattle Torrent":      "https://365hockeygirl.github.io/pwhl-quiz/img/food/seattle.png"
+  },
+  // Q2: Superhero images — upload to img/superhero/ folder
+  superhero: {
+    "Seattle Torrent":      "https://365hockeygirl.github.io/pwhl-quiz/img/superhero/seattle.png",
+    "Ottawa Charge":        "https://365hockeygirl.github.io/pwhl-quiz/img/superhero/ottawa.png",
+    "Toronto Sceptres":     "https://365hockeygirl.github.io/pwhl-quiz/img/superhero/toronto.png",
+    "Vancouver Goldeneyes": "https://365hockeygirl.github.io/pwhl-quiz/img/superhero/vancouver.png",
+    "New York Sirens":      "https://365hockeygirl.github.io/pwhl-quiz/img/superhero/newyork.png",
+    "Boston Fleet":         "https://365hockeygirl.github.io/pwhl-quiz/img/superhero/boston.png",
+    "Montreal Victoire":    "https://365hockeygirl.github.io/pwhl-quiz/img/superhero/montreal.png",
+    "Minnesota Frost":      "https://365hockeygirl.github.io/pwhl-quiz/img/superhero/minnesota.png"
+  },
+  // Q3: Dream job images — upload to img/jobs/ folder
+  jobs: {
+    "Seattle Torrent":      "https://365hockeygirl.github.io/pwhl-quiz/img/jobs/seattle.png",
+    "Vancouver Goldeneyes": "https://365hockeygirl.github.io/pwhl-quiz/img/jobs/vancouver.png",
+    "Ottawa Charge":        "https://365hockeygirl.github.io/pwhl-quiz/img/jobs/ottawa.png",
+    "Montreal Victoire":    "https://365hockeygirl.github.io/pwhl-quiz/img/jobs/montreal.png",
+    "Toronto Sceptres":     "https://365hockeygirl.github.io/pwhl-quiz/img/jobs/toronto.png",
+    "Boston Fleet":         "https://365hockeygirl.github.io/pwhl-quiz/img/jobs/boston.png",
+    "New York Sirens":      "https://365hockeygirl.github.io/pwhl-quiz/img/jobs/newyork.png",
+    "Minnesota Frost":      "https://365hockeygirl.github.io/pwhl-quiz/img/jobs/minnesota.png"
+  },
+  // Q4: Song Spotify track IDs (the part after /track/ in the Spotify URL)
+  songs: {
+    "Boston Fleet":         "7pu8AhGUxHZSCWTkQ2eb5M",  // Bad Reputation - Joan Jett
+    "Toronto Sceptres":     "52HAHV1j93s5B8GoTNI7DJ",  // Oh, Pretty Woman - Roy Orbison
+    "Vancouver Goldeneyes": "42nSaPdT6g3ZIMHmKLlP2p",  // Let's Get Loud - Jennifer Lopez
+    "New York Sirens":      "2igwFfvr1OAGX9SKDCPBwO",  // Empire State of Mind - Jay-Z ft. Alicia Keys
+    "Seattle Torrent":      "6SpLc7EXZIPpy0sVko0aoU",  // Misery Business - Paramore
+    "Minnesota Frost":      "7hQJA50XrCWABAu5v6QZ4i",  // Don't Stop Me Now - Queen
+    "Montreal Victoire":    "5iqrbO0fhuLMiy9tYGanv6",  // C'est la vie - Khaled
+    "Ottawa Charge":        "65wPd1hhDlTzg3ODzjkWPw"   // Gonna Celebrate - The Phantoms
+  },
+  // Q4: Player images — upload to img/players/ folder
+  players: {
+    "Seattle Torrent":      "https://365hockeygirl.github.io/pwhl-quiz/img/players/seattle.png",
+    "Vancouver Goldeneyes": "https://365hockeygirl.github.io/pwhl-quiz/img/players/vancouver.png",
+    "Boston Fleet":         "https://365hockeygirl.github.io/pwhl-quiz/img/players/boston.png",
+    "New York Sirens":      "https://365hockeygirl.github.io/pwhl-quiz/img/players/newyork.png",
+    "Minnesota Frost":      "https://365hockeygirl.github.io/pwhl-quiz/img/players/minnesota.png",
+    "Montreal Victoire":    "https://365hockeygirl.github.io/pwhl-quiz/img/players/montreal.png",
+    "Ottawa Charge":        "https://365hockeygirl.github.io/pwhl-quiz/img/players/ottawa.png",
+    "Toronto Sceptres":     "https://365hockeygirl.github.io/pwhl-quiz/img/players/toronto.png"
+  }
+};
+
+const questions = [
+  {
+    text: "Pick one",
+    mediaKey: "mascots",
+    options: [
+      { label: "birds", sub: "", team: "Bay Area Falcons", "Golden State Valkyries" },
+      { label: "plants", sub: "", team: "Oakland Roots" },
+      { label: "insects", sub: "", team: "Oakland Spiders" },
+      { label: "humans", sub: "", team: "USLW Northern California", "USL2 Northern California", "BayFC" },
+      { label: "philosophical concepts", sub: "", team: "Bay Area Blasters", "Roller Derby" },
+      { label: "earthly phenomena", sub: "", team: "Golden State Storm", "Bay Breakers" },
+    ]
+  },
+  {
+    text: "How broke are you?",
+    mediaKey: "broke",
+    options: [
+      { label: "SO, so broke, have mercy", sub: "", team: "Oakland Spiders", "Bay Area Falcons", "Golden State Storm", "USL2 Northern California" },
+      { label: "I'm doing okay!", sub: "", team: "Oakland Roots", "Bay Breakers", "Roller Derby", "Bay Area Blasters" },
+      { label: "I'm a fancy rich child!", sub: "", team: "Golden State Valkyries", "BayFC" }
+    ]
+  },
+  {
+    text: "Hands or feet? (This is a shame free environment)",
+    mediaKey: "handsfeet",
+    options: [
+      { label: "Hands ⚓", sub: "", team: "Golden Gate Storm", "Bay Area Falcons", "Oakland Spiders", "Bay Area Blasters", "Golden State Valkyries", "Bay Breakers"},
+      { label: "Feet", sub: "", team: "BayFC", "USLW Northern California", "USL2 Northern California", "Oakland Roots" },
+      { label: "Both, baby", sub: "", team: "Roller Derby" },
+    ]
+  },
+  {
+    text: "How important is cool merch to you?",
+    mediaKey: "merch",
+    options: [
+      { label: "Very", team: "Oakland Roots", "USLW Northern California", "USL2 Northern California" },
+      { label: "A little", team: "Oakland Spiders", "BayFC", "Golden State Valkyries" },
+      { label: "Don't care I'm broke", team: "Bay Area Blasters", "Roller Derby", "Bay Area Falcons", "Golden State Storm", "Bay Breakers" },
+    ]
+  },
+  {
+    text: "Do you like winning?",
+    mediaKey: "winning",
+    options: [
+      { label: "I demand dominance", sub: "", team: "Golden State Storm", "Bay Area Falcons", "Bay Area Blasters", "Bay Breakers" },
+      { label: "I'm mostly here for the storylines!", sub: "", team: "USLW Northern California", "USL2 Northern California", "Roller Derby", "Golden State Valkyries" },
+      { label: "I love an underdog", sub: "", team: "Oakland Roots", "BayFC", "Golden State Storm" },
+  },
+  {
+    text: "How many games do you want to be able to go to?",
+    type: "games",
+    options: [
+      { label: "Let's be real, just a couple.", team: "Bay Area Blasters", "Roller Derby" },
+      { label: "A nice, medium number?", team: "Oakland Spiders", "Bay Area Falcons", "BayFC", "Oakland Roots", "Golden State Storm" },
+      { label: "MAXIMUM GAMES! Inject them into my veins.", team: "USLW Northern California", "USL2 Northern California", "Golden State Valkyries" }
+    ]
+  },
+  {
+    text: "Pick a game day vibe:",
+    mediaKey: "game day",
+    options: [
+      { label: "Family friends", sub: "", team: "BayFC", "Bay Area Falcons", "Golden State Storm", "USLW Northern California" },
+      { label: "Rowdy baby let's get wild!", sub: "", team: "Oakland Roots", "USL2 Northern California"},
+      { label: "Please be chill I have a headache", sub: "", team: "Bay Area Blasters" },
+      { label: "Queer as you can make it", sub: "", team: "Golden State Valkyries", "Roller Derby", "Bay Breakers" }
+      ]
+  },
+];
+
+// currentQuestion tracks which question the user is on (0-indexed)
+let currentQuestion = 0;
+let scores = {};
+let answers = [];
+
+function init() {
+  scores = {};
+  TEAMS.forEach(t => scores[t] = 0);
+  answers = [];
+  currentQuestion = 0;
+}
+
+function renderQuestion() {
+  const q = questions[currentQuestion];
+
+  const prog = document.getElementById('progress');
+  prog.innerHTML = '';
+  for (let i = 0; i < questions.length; i++) {
+    const d = document.createElement('div');
+    d.className = 'progress-dot' + (i < currentQuestion ? ' done' : '');
+    prog.appendChild(d);
+  }
+
+  document.getElementById('q-num').textContent = 'Question ' + (currentQuestion + 1) + ' of ' + questions.length;
+  document.getElementById('q-text').textContent = q.text;
+
+  const opts = document.getElementById('q-options');
+  opts.innerHTML = '';
+
+  const isSongs = q.type === 'songs';
+  const hasImages = q.mediaKey && !isSongs;
+
+  // Set grid class for image questions
+  opts.className = 'options' + (hasImages ? ' image-grid' : '');
+
+  q.options.forEach((o, i) => {
+    const btn = document.createElement('button');
+    const isSelected = answers[currentQuestion] === i;
+    const team = o.team;
+
+    if (isSongs) {
+      // Spotify embed option — use named iframes so we can control them
+      const trackId = team ? MEDIA.songs[team] : null;
+      const hasTrack = trackId && !trackId.startsWith('PLACEHOLDER');
+      btn.className = 'opt' + (hasTrack ? ' has-video' : '') + (isSelected ? ' selected' : '');
+      btn.innerHTML = (hasTrack
+        ? `<iframe class="opt-video" id="spotify-${i}" src="https://open.spotify.com/embed/track/${trackId}?utm_source=generator&theme=0" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`
+        : '') +
+        `<span class="opt-label">${o.label}</span>` +
+        (o.sub ? `<span class="opt-sub">${o.sub}</span>` : '');
+    } else if (hasImages) {
+      // Image grid option
+      const imgSrc = MEDIA[q.mediaKey][team];
+      btn.className = 'opt has-image' + (isSelected ? ' selected' : '');
+      btn.innerHTML =
+        `<img class="opt-img" src="${imgSrc}" alt="${o.label}" loading="lazy" onerror="this.style.display='none'">` +
+        `<span class="opt-label">${o.label}</span>` +
+        (o.sub ? `<span class="opt-sub">${o.sub}</span>` : '');
+    } else {
+      // Plain text option (country question)
+      btn.className = 'opt' + (isSelected ? ' selected' : '');
+      btn.innerHTML = o.label + (o.sub ? '<span class="opt-sub">' + o.sub + '</span>' : '');
+    }
+
+    btn.onclick = () => selectOption(i);
+    opts.appendChild(btn);
+  });
+
+  const nextBtn = document.getElementById('btn-next');
+  nextBtn.textContent = currentQuestion === questions.length - 1 ? 'See my team ✨' : 'Next →';
+  nextBtn.disabled = answers[currentQuestion] === undefined;
+}
+
+function selectOption(i) {
+  answers[currentQuestion] = i;
+  document.querySelectorAll('.opt').forEach((el, idx) => {
+    el.classList.toggle('selected', idx === i);
+  });
+  document.getElementById('btn-next').disabled = false;
+}
+
+function next() {
+  const q = questions[currentQuestion];
+  const chosen = q.options[answers[currentQuestion]];
+
+  if (q.type === 'country') {
+    // Award 2 bonus points to matching teams
+    if (chosen.country === 'canada') {
+      CANADIAN_TEAMS.forEach(t => scores[t] += 2);
+    } else if (chosen.country === 'usa') {
+      US_TEAMS.forEach(t => scores[t] += 2);
+    }
+    // 'none' adds no points
+  } else {
+    scores[chosen.team]++;
+  }
+
+  if (currentQuestion < questions.length - 1) {
+    currentQuestion++;
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  document.getElementById('quiz-body').style.display = 'none';
+  document.getElementById('loading').style.display = 'block';
+
+  // Reset typewriter animation so it replays
+  const loadingText = document.querySelector('.loading-text');
+  const loadingSig = document.querySelector('.loading-sig');
+  loadingText.style.animation = 'none';
+  loadingSig.style.animation = 'none';
+  loadingText.offsetHeight; // force reflow
+  loadingText.style.animation = '';
+  loadingSig.style.animation = '';
+
+  // Trigger sparkle rush mode
+  sparkleRush = true;
+
+  setTimeout(function() {
+    // Stop rush, fade to black, show result
+    sparkleRush = false;
+    document.body.classList.add('result-mode');
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('result').style.display = 'block';
+
+    const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+    let winner = sorted[0][0];
+    const topScore = sorted[0][1];
+    const tied = sorted.filter(([team, score]) => score === topScore).map(([team]) => team);
+    if (tied.length > 1) {
+      const playerTeam = questions[4].options[answers[4]].team;
+      if (tied.includes(playerTeam)) {
+        winner = playerTeam;
+      }
+    }
+
+    document.getElementById('r-logo').src = LOGOS[winner];
+    document.getElementById('r-logo').style.filter = 'drop-shadow(0 0 18px ' + GLOW_COLORS[winner] + ') drop-shadow(0 0 32px ' + GLOW_COLORS[winner] + ')';
+    document.getElementById('r-team').textContent = winner;
+    document.getElementById('r-desc').textContent = TEAM_INFO[winner].desc;
+
+    const igUrl = TEAM_INFO[winner].instagram;
+    const igWrapper = document.getElementById('ig-embed-wrapper');
+    igWrapper.innerHTML = '';
+    igWrapper.style.cssText = '';
+
+    if (igUrl && igUrl.indexOf('PLACEHOLDER') === -1) {
+      igWrapper.style.cssText = 'margin:20px auto 24px;max-width:400px;border-radius:10px;overflow:hidden;background:#fff;';
+      igWrapper.innerHTML = '<blockquote class="instagram-media" data-instgrm-permalink="' + igUrl + '" data-instgrm-version="14" style="width:100%;margin:0;"></blockquote>';
+      // Always remove and re-add embed.js to force a fresh process
+      const oldScript = document.getElementById('ig-script');
+      if (oldScript) oldScript.remove();
+      // Small delay to let blockquote render into DOM first
+      setTimeout(function() {
+        if (window.instgrm) {
+          window.instgrm.Embeds.process();
+        } else {
+          const s = document.createElement('script');
+          s.id = 'ig-script';
+          s.src = 'https://www.instagram.com/embed.js';
+          s.async = true;
+          document.body.appendChild(s);
+        }
+      }, 100);
+    }
+
+    document.getElementById('r-answers').innerHTML = questions.map((q, i) => {
+      if (answers[i] === undefined) return '';
+      const chosen = q.options[answers[i]];
+      if (!chosen) return '';
+      return '<div class="answer-summary"><div class="a-label">' + q.text + '</div><div class="a-value">' + chosen.label + '</div></div>';
+    }).join('');
+
+  }, 3500);
+}
+
+function restart() {
+  init();
+  document.body.classList.remove('result-mode');
+  document.body.classList.add('title-mode');
+  document.getElementById('quiz-body').style.display = 'block';
+  document.getElementById('loading').style.display = 'none';
+  document.getElementById('result').style.display = 'none';
+  document.getElementById('quiz-wrapper').style.display = 'none';
+  const titleScreen = document.getElementById('title-screen');
+  titleScreen.style.display = 'block';
+  titleScreen.style.opacity = '1';
+  titleScreen.style.transform = 'scale(1)';
+}
+
+// ---- Title screen ----
+const GLOW_COLORS = {
+  "Seattle Torrent":      "#00bcd4",
+  "Vancouver Goldeneyes": "#f9c80e",
+  "Boston Fleet":         "#4caf50",
+  "New York Sirens":      "#ff6600",
+  "Minnesota Frost":      "#9c27b0",
+  "Montreal Victoire":    "#3f51b5",
+  "Ottawa Charge":        "#ffe600",
+  "Toronto Sceptres":     "#2196f3"
+};
+
+// Build logo grid on title screen
+const grid = document.getElementById('title-logo-grid');
+Object.entries(LOGOS).forEach(function([team, url], i) {
+  const item = document.createElement('div');
+  item.className = 'team-logo-item';
+  const img = document.createElement('img');
+  img.src = url;
+  img.alt = team;
+  img.style.setProperty('--float-duration', (3 + (i % 4) * 0.5) + 's');
+  img.style.setProperty('--float-delay', (i * 0.2) + 's');
+  img.style.setProperty('--glow-color', GLOW_COLORS[team] || '#fff');
+  item.appendChild(img);
+  grid.appendChild(item);
+});
+
+// Set black background for title screen
+document.body.classList.add('title-mode');
+
+function enterQuiz() {
+  const titleScreen = document.getElementById('title-screen');
+  const quizWrapper = document.getElementById('quiz-wrapper');
+
+  // Fade out title screen
+  titleScreen.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+  titleScreen.style.opacity = '0';
+  titleScreen.style.transform = 'scale(1.08)';
+
+  setTimeout(function() {
+    titleScreen.style.display = 'none';
+    // Switch to gradient background
+    document.body.classList.remove('title-mode');
+    // Show quiz with zoom-in effect
+    quizWrapper.style.display = 'block';
+    quizWrapper.classList.add('zoom-in');
+    init();
+    renderQuestion();
+  }, 400);
+}
+
+init();
+renderQuestion();
+
+// Stop other Spotify players when one is clicked
+// ---- Sparkle animation ----
+const sparkleCanvas = document.getElementById('sparkle-canvas');
+const sparkleCtx = sparkleCanvas.getContext('2d');
+let sparkles = [];
+let sparkleRush = false;
+
+function resizeCanvas() {
+  sparkleCanvas.width = window.innerWidth;
+  sparkleCanvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+function randomBetween(a, b) { return a + Math.random() * (b - a); }
+
+function createSparkle(rush) {
+  return {
+    x: randomBetween(0, sparkleCanvas.width),
+    y: rush ? sparkleCanvas.height + 10 : randomBetween(0, sparkleCanvas.height),
+    size: rush ? randomBetween(4, 10) : randomBetween(2, 6),
+    opacity: randomBetween(0.4, 1),
+    speedY: rush ? randomBetween(-8, -20) : randomBetween(-0.4, -1.2),
+    speedX: rush ? randomBetween(-1, 1) : randomBetween(-0.3, 0.3),
+    twinkleSpeed: randomBetween(0.01, 0.03),
+    twinkleDir: 1,
+    shape: Math.random() > 0.5 ? 'star' : 'dot'
+  };
+}
+
+for (let i = 0; i < 60; i++) sparkles.push(createSparkle(false));
+
+function drawStar(x, y, size, opacity) {
+  sparkleCtx.save();
+  sparkleCtx.translate(x, y);
+  sparkleCtx.globalAlpha = opacity;
+  sparkleCtx.fillStyle = '#fff';
+  sparkleCtx.beginPath();
+  for (let i = 0; i < 4; i++) {
+    const angle = (i / 4) * Math.PI * 2;
+    const inner = size * 0.3;
+    sparkleCtx.lineTo(Math.cos(angle) * size, Math.sin(angle) * size);
+    sparkleCtx.lineTo(Math.cos(angle + Math.PI / 4) * inner, Math.sin(angle + Math.PI / 4) * inner);
+  }
+  sparkleCtx.closePath();
+  sparkleCtx.fill();
+  sparkleCtx.restore();
+}
+
+function animateSparkles() {
+  sparkleCtx.clearRect(0, 0, sparkleCanvas.width, sparkleCanvas.height);
+
+  // In rush mode, flood with extra sparkles from the bottom
+  if (sparkleRush && sparkles.length < 300) {
+    for (let i = 0; i < 8; i++) sparkles.push(createSparkle(true));
+  } else if (!sparkleRush && sparkles.length > 60) {
+    sparkles = sparkles.slice(0, 60);
+  }
+
+  sparkles.forEach(s => {
+    s.opacity += s.twinkleSpeed * s.twinkleDir;
+    if (s.opacity >= 1 || s.opacity <= 0.1) s.twinkleDir *= -1;
+    s.y += s.speedY;
+    s.x += s.speedX;
+    if (s.y < -10) {
+      if (sparkleRush) {
+        // Remove offscreen rush sparkles
+        s.y = sparkleCanvas.height + 10;
+        s.x = randomBetween(0, sparkleCanvas.width);
+      } else {
+        s.y = sparkleCanvas.height + 10;
+        s.x = randomBetween(0, sparkleCanvas.width);
+      }
+    }
+    if (s.shape === 'star') {
+      drawStar(s.x, s.y, s.size, s.opacity);
+    } else {
+      sparkleCtx.save();
+      sparkleCtx.globalAlpha = s.opacity;
+      sparkleCtx.fillStyle = '#fff';
+      sparkleCtx.beginPath();
+      sparkleCtx.arc(s.x, s.y, s.size / 2, 0, Math.PI * 2);
+      sparkleCtx.fill();
+      sparkleCtx.restore();
+    }
+  });
+  requestAnimationFrame(animateSparkles);
+}
+animateSparkles();
+
+ /* ===== SHARE FUNCTIONS ===== */
+
+function getShareText() {
+  const team = document.getElementById('r-team').textContent;
+  return `I just took the PWHL Personality Quiz and got ${team}! ✨`;
+}
+
+function getShareURL() {
+  return window.location.href;
+}
+
+function shareTwitter() {
+  const text = encodeURIComponent(getShareText());
+  const url = encodeURIComponent(getShareURL());
+  window.open(`https://twitter.com/intent/tweet?text=${text}&url=${url}`, '_blank');
+}
+
+function shareBluesky() {
+  const text = encodeURIComponent(getShareText() + " " + getShareURL());
+  window.open(`https://bsky.app/intent/compose?text=${text}`, '_blank');
+}
+
+function shareSMS() {
+  const text = encodeURIComponent(getShareText() + " " + getShareURL());
+  window.location.href = `sms:?&body=${text}`;
+}
+
+function copyLink() {
+  const text = getShareText() + " " + getShareURL();
+  navigator.clipboard.writeText(text);
+  alert("Copied to clipboard!");
+}
+</script>
+</body>
+</html>
